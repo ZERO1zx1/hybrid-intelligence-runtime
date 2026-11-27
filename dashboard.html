@@ -12,6 +12,11 @@ dt { font-weight:650; margin-top:.75rem }
 dt:first-child { margin-top:0 }
 dd { margin:.25rem 0 .75rem; overflow-wrap:anywhere }
 button { padding:.6rem 1rem; font:inherit }
+textarea { box-sizing:border-box; width:100%; max-width:36rem }
+table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left }
+th,td { padding:.45rem; overflow-wrap:anywhere; border-bottom:1px solid GrayText }
+details { border-bottom:1px solid GrayText; padding:.8rem 0 }
+summary { font-weight:650; cursor:pointer }
 button:focus-visible { outline:3px solid Highlight; outline-offset:3px }
 </style>
 <main>
@@ -33,6 +38,21 @@ button:focus-visible { outline:3px solid Highlight; outline-offset:3px }
 </form>
 <p id="result" role="status"></p>
 </section>
+<section aria-labelledby="history-heading">
+<h2 id="history-heading">Task history</h2>
+<p id="history-status" role="status">Loading</p>
+<table aria-label="Recent task transitions">
+<thead><tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Time (UTC)</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</section>
+<section aria-labelledby="labs-heading">
+<h2 id="labs-heading">HIR Lab</h2>
+<details><summary>Model inventory</summary><p id="catalog" role="status">Loading</p><ul id="model-list"></ul></details>
+<details><summary>Training quality gate</summary><p id="training" role="status">Loading</p></details>
+<details><summary>Historical benchmark</summary><p id="benchmark" role="status">Loading</p></details>
+<details><summary>Gateway diagnostics</summary><p id="diagnostics" role="status">Loading</p></details>
+</section>
 </main>
 <script>
 const output = id => document.getElementById(id);
@@ -43,7 +63,7 @@ async function refresh() {
     const data = await response.json();
     output('status').textContent = data.ready ? 'Ready' : 'Unavailable';
     output('model').textContent = data.model || 'Unavailable';
-    output('memory').textContent = (data.available_memory_bytes / 2**30).toFixed(2) + ' GiB';
+    output('memory').textContent = Number.isFinite(data.available_memory_bytes) ? (data.available_memory_bytes / 2**30).toFixed(2) + ' GiB' : 'Unavailable';
   } catch {
     for (const field of ['status','model','memory']) output(field).textContent = 'Unavailable';
   } finally {
@@ -52,15 +72,81 @@ async function refresh() {
 }
 output('refresh').addEventListener('click',refresh);
 refresh();
+const transitions = new Map();
+function renderHistory(events) {
+  for (const event of events) transitions.set(event.sequence, event);
+  const latest = [...transitions.values()].sort((a,b) => b.sequence - a.sequence);
+  for (const old of latest.slice(20)) transitions.delete(old.sequence);
+  const rows = latest.slice(0,20).map(event => {
+    const row = document.createElement('tr');
+    for (const value of [event.task_id, event.status, event.at]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  });
+  output('history').replaceChildren(...rows);
+  output('history-status').textContent = rows.length ? '' : 'No task transitions recorded';
+}
+async function getJson(path) {
+  const response = await fetch(path, {cache:'no-store', signal:AbortSignal.timeout(4000)});
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+async function loadHistory() {
+  try {
+    const recent = await getJson('/tasks/events?tail=true&limit=20');
+    renderHistory(recent.events);
+  } catch {
+    output('history-status').textContent = 'Task history unavailable';
+  }
+}
+loadHistory();
 if (typeof EventSource !== 'undefined') {
   const stream = new EventSource('/events');
-  stream.addEventListener('snapshot', ({data}) => {
+  function showSnapshot({data}) {
     const snapshot = JSON.parse(data);
     output('queue').textContent = `${snapshot.active} active, ${snapshot.queued} waiting`;
     output('memory').textContent = (snapshot.available_memory_bytes / 2**30).toFixed(2) + ' GiB';
+  }
+  stream.addEventListener('snapshot', showSnapshot);
+  stream.addEventListener('reset', event => {
+    showSnapshot(event);
+    transitions.clear();
+    loadHistory();
   });
+  stream.addEventListener('task', ({data}) => renderHistory([JSON.parse(data)]));
   stream.onerror = () => { output('queue').textContent = 'Reconnecting'; };
 }
+async function loadLab(field, path, render) {
+  try {
+    render(await getJson(path));
+  } catch {
+    output(field).textContent = 'Unavailable';
+  }
+}
+loadLab('catalog', '/models', data => {
+  output('catalog').textContent = data.configured_model_provenance_verified
+    ? `${data.configured_model} has verified provenance.`
+    : `${data.configured_model} is a local model with unverified provenance.`;
+  output('model-list').replaceChildren(...data.manifest.models.map(model => {
+    const item = document.createElement('li');
+    item.textContent = `${model.file} · ${model.format} · ${model.license}`;
+    return item;
+  }));
+});
+loadLab('training', '/training/gate', data => {
+  const gate = data.gate;
+  output('training').textContent = `Adapter activation is ${data.activation}. The gate requires ${gate.minimum_exact_accuracy_uplift_percentage_points} percentage points of uplift across ${gate.test_count} held-out examples.`;
+});
+loadLab('benchmark', '/benchmarks/summary', data => {
+  const benchmark = data.deterministic;
+  output('benchmark').textContent = `Historical deterministic run: ${benchmark.correct}/${benchmark.tasks} correct, ${benchmark.silent_errors} silent errors observed.`;
+});
+loadLab('diagnostics', '/config', data => {
+  output('diagnostics').textContent = `${data.threads} threads · ${data.context} context tokens · ${data.max_waiting} waiting slots · ${data.request_timeout_ms / 1000} s deadline`;
+});
 const form = output('task-form');
 if (form) {
   let current;

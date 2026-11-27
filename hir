@@ -8,10 +8,19 @@ case "$command" in
   bootstrap) exec ./setup-core.sh "$@" ;;
   run) exec .venv/bin/python verified_cli.py "$@" ;;
   mcp) exec .venv/bin/python worker.py serve "$@" ;;
-  serve) exec target/debug/v10-runtime "$@" ;;
+  serve)
+    for arg in "$@"; do
+      case "$arg" in --model|--model=*|-h|--help|-V|--version) exec target/debug/v10-runtime "$@" ;; esac
+    done
+    model=$(python3 scripts/model_selection.py path)
+    exec target/debug/v10-runtime --model "$model" "$@"
+    ;;
+  model) exec python3 scripts/model_selection.py "$@" ;;
   test) exec .venv/bin/python -m pytest -q test_*.py "$@" ;;
   benchmark) exec .venv/bin/python benchmarks/hir_holdout.py "$@" ;;
+  health|status|cancel|models|metrics) exec python3 scripts/gateway_cli.py "$command" "$@" ;;
+  journal) exec .venv/bin/python scripts/gateway_admin.py "$@" ;;
   backup|restore|export|retention) exec .venv/bin/python scripts/receipt_admin.py "$command" "$@" ;;
-  help|-h|--help) printf '%s\n' 'HIR commands: doctor bootstrap run mcp serve test benchmark backup restore export retention' ;;
+  help|-h|--help) printf '%s\n' 'HIR commands: doctor bootstrap run mcp serve test benchmark health status cancel models model metrics backup restore export retention journal' ;;
   *) printf 'Unknown command: %s\n' "$command" >&2; exit 2 ;;
 esac

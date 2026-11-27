@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT.parent
 CORE="""Cargo.toml Cargo.lock requirements.lock classifier-requirements.lock README.md README.mn.md
 PROJECT_MAP.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md CHANGELOG.md ROADMAP.md
-LICENSE-PROPOSAL.md NOTICE THIRD_PARTY.md hir worker worker.py verified_cli.py verified.py
+CITATION.cff LICENSE-PROPOSAL.md NOTICE THIRD_PARTY.md hir worker worker.py verified_cli.py verified.py
 operations.py classifier_candidate.py adaptive.py dataset.py dashboard.html dashboard_probe.cjs
 discover.py setup-core.sh bootstrap.sh evaluate.py evaluate102.py
 suite102.py repo102.py resource102.py runtime_cpu102.py summarize102.py
@@ -15,7 +15,7 @@ test_worker.py test_operations.py test_mcp_release.py test_verified.py test_adap
 project_audit.py live_release.py gateway_probe.py queue_probe.py .gitignore
 FINAL_REPORT_MN.md KNOWN_LIMITATIONS.md BENCHMARK_REPORT.md SECURITY_AUDIT.md
 V10.2.md RESEARCH_SOURCES.md ROOT_CAUSE_ANALYSIS.md RESUME.md
-training/V11.md training/provenance.py training/provenance.json training/bootstrap-v11.sh
+training/V11.md training/parity_matrix.py training/provenance.py training/provenance.json training/bootstrap-v11.sh
 training/train_smoke.py training/watchdog.py training/classifier_eval.py training/eval_spec.py
 training/eval_gguf.py training/hf_parity.py training/deployment_probe.py training/report_v11.py
 training/test_v11.py training/inputs.sha256 training/gate.json training/training-requirements.lock
@@ -85,6 +85,16 @@ def main():
         result["hir-0.1.0-evidence.tar.gz"]=package("hir-0.1.0-evidence.tar.gz",[
            *evidence,*MANAGEMENT,"FINAL_REPORT_MN.md","BENCHMARK_REPORT.md","KNOWN_LIMITATIONS.md",
            "SECURITY_AUDIT.md","RESUME.md","training/provenance.json"])
+        report = (ROOT / "FINAL_REPORT_MN.md").read_bytes()
+        (OUT / "HIR-FINAL_REPORT_MN.md").write_bytes(report)
+        result["HIR-FINAL_REPORT_MN.md"] = {
+            "sha256": hashlib.sha256(report).hexdigest()
+        }
+        matrix = (ROOT / "ACCEPTANCE_MATRIX.csv").read_bytes()
+        (OUT / "HIR-ACCEPTANCE_MATRIX.csv").write_bytes(matrix)
+        result["HIR-ACCEPTANCE_MATRIX.csv"] = {
+            "sha256": hashlib.sha256(matrix).hexdigest()
+        }
         (OUT/"HIR-SHA256SUMS").write_text("".join(f"{info['sha256']}  {name}\n" for name,info in result.items()))
     print(json.dumps(result,indent=2))
 

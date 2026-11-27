@@ -16,7 +16,7 @@ async def main():
         mock=Path(d)/"test-backend"
         mock.write_text("#!"+sys.executable+"\n"+BACKEND.replace("('active','active-cancel')","('active','active-cancel','studio task')").replace(".65 if","1.8 if"))
         mock.chmod(0o700)
-        gateway=await asyncio.create_subprocess_exec("target/debug/v10-runtime","--model",str(model),"--binary",str(mock),
+        gateway=await asyncio.create_subprocess_exec("target/debug/v10-runtime","--model",str(model),"--task-journal",str(Path(d)/"gateway.sqlite3"),"--binary",str(mock),
             "--port","18224","--backend-port","18225","--restart-limit","0",stdout=asyncio.subprocess.DEVNULL)
         try:
             async with httpx.AsyncClient(trust_env=False,timeout=1) as c:

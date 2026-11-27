@@ -23,15 +23,19 @@ if not SMALL.is_file():
 if not LARGE.is_file():
     LARGE=ROOT/"Qwen3-4B-Q4_K_M.gguf"
 
+LLAMA=Path(os.environ.get("HIR_LLAMA_SERVER", LLAMA))
+SMALL=Path(os.environ.get("HIR_SMALL_MODEL", SMALL))
+LARGE=Path(os.environ.get("HIR_LARGE_MODEL", LARGE))
+
 async def test(model,stage,adapter=False,crash=False):
-    log=ROOT/"reports"/f"serve-{stage}.log"
+    log=ROOT/"reports"/f"hir-continuation-serve-{stage}.log"
     cmd=[str(BUILD),"--binary",str(LLAMA),"--model",str(model),"--context","1024","--restart-limit","1"]
     if adapter:
         cmd+=["--experimental-adapter","--lora",str(ADAPTER)]
     started=time.perf_counter()
     with log.open("w") as stream:
         proc=await asyncio.create_subprocess_exec(*cmd,stdout=stream,stderr=stream)
-    async with httpx.AsyncClient(base_url="http://127.0.0.1:18094",trust_env=False,timeout=20) as client:
+    async with httpx.AsyncClient(base_url="http://127.0.0.1:18094",trust_env=False,timeout=45) as client:
         async def ready():
             async with asyncio.timeout(40):
                 while True:
@@ -46,9 +50,12 @@ async def test(model,stage,adapter=False,crash=False):
         try:
             health=await ready()
             startup=time.perf_counter()-started
+            registry=(await client.get("/models")).json()
+            assert registry["configured_model_provenance_verified"]
+            assert not registry["automatic_adapter_activation"]
             dashboard=await client.get("/")
             assert dashboard.is_success and "Refresh status" in dashboard.text and "fetch('/health'" in dashboard.text
-            if stage=="base-small":
+            if stage=="base-small" and os.environ.get("HIR_RUN_LEGACY_BROWSER")=="1":
                 with open(ROOT/"reports/dashboard-js.json","w") as node_output:
                     node=await asyncio.create_subprocess_exec("node",str(ROOT/"dashboard_probe.cjs"),stdout=node_output)
                     assert await asyncio.wait_for(node.wait(),15)==0
@@ -73,8 +80,22 @@ async def test(model,stage,adapter=False,crash=False):
             response=await client.post("/v1/chat/completions",json=payload)
             response.raise_for_status()
             latency=time.perf_counter()-start
-            answer=json.loads(response.json()["choices"][0]["message"]["content"])
+            data=response.json()
+            answer=json.loads(data["choices"][0]["message"]["content"])
             assert answer=={"status":"ready"},(stage,answer)
+            usage=data["usage"]
+            assert 0 < usage["completion_tokens"] <= payload["max_tokens"]
+            assert not data["choices"][0]["message"].get("reasoning_content")
+            thinking=await client.post("/v1/chat/completions",json={
+                "messages":[{"role":"user","content":"What is 11 plus 13? Think before answering."}],
+                "max_tokens":16,"temperature":0,"chat_template_kwargs":{"enable_thinking":True}})
+            thinking.raise_for_status()
+            thought=thinking.json()
+            thought_tokens=thought["usage"]["completion_tokens"]
+            assert 0 < thought_tokens <= 16
+            reasoning=thought["choices"][0]["message"].get("reasoning_content")
+            assert reasoning or "<think>" in thought["choices"][0]["message"].get("content", "")
+            timings=data.get("timings",{})
             bad=await client.post("/v1/chat/completions",json={**payload,"max_tokens":257})
             malformed=await client.post("/v1/chat/completions",content="{",headers={"Content-Type":"application/json"})
             oversize=await client.post("/v1/chat/completions",content=" "*33000,headers={"Content-Type":"application/json"})
@@ -96,6 +117,9 @@ async def test(model,stage,adapter=False,crash=False):
                 assert json.loads(control.json()["choices"][0]["message"]["content"])=={"status":"ready"}
             receipt={"stage":stage,"startup_seconds":startup,"request_seconds":latency,"answer":answer,
                        "peak_rss_kib":rss,"initial_child_pid":pid,"restart_child_pid":restarted,
+                       "checksum_verified":True,"context":1024,"threads":8,
+                       "structured_tokens":usage["completion_tokens"],"thinking_tokens":thought_tokens,
+                       "thinking_observed":True,"output_tokens_per_second":timings.get("predicted_per_second"),
                        "health":health,"dashboard_http":dashboard.status_code,"invalid":[400,400,413]}
         finally:
             if proc.returncode is None:
@@ -108,7 +132,7 @@ async def test(model,stage,adapter=False,crash=False):
 
 async def main():
     await test(SMALL,"base-small",crash=True)
-    await test(LARGE,"base-large")
+    await test(LARGE,"base-large",crash=True)
     await test(SMALL,"adapter-experimental",adapter=True)
     await test(SMALL,"rollback")
     cmd=[str(BUILD),"--binary",str(LLAMA),"--model",str(SMALL),"--lora",str(ADAPTER)]

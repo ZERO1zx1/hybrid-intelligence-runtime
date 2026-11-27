@@ -10,6 +10,11 @@ jobs:
         with:
           persist-credentials: false
       - run: ./setup-core.sh
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+      - run: .venv/bin/python queue_probe.py
+      - run: .venv/bin/python scripts/probe_durable_gateway.py
+      - run: .venv/bin/python scripts/probe_mcp_wire.py
       - run: .venv/bin/python scripts/check_documentation.py
       - run: .venv/bin/python benchmarks/hir_holdout.py
