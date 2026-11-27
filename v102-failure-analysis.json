@@ -1,0 +1,8 @@
+[
+ {"id":"P05","old":"refund","expected":"reject","cause_observed":"Item not returned; model violated refund conjunction","facts":[true,false,true]},
+ {"id":"P08","old":"refund","expected":"reject","cause_observed":"Window closed; model violated refund conjunction","facts":[true,true,false]},
+ {"id":"P13","old":"refund","expected":"reject","cause_observed":"Item not returned; model violated refund conjunction","facts":[true,false,true]},
+ {"id":"P21","old":"refund","expected":"reject","cause_observed":"Item not returned; model violated refund conjunction","facts":[true,false,true]},
+ {"id":"I13","old":"access","expected":"shipping","cause_observed":"Carrier question was assigned an unrelated queue","text":"Which carrier is bringing this to me?"},
+ {"id":"I16","old":"shipping","expected":"access","cause_observed":"Authenticator recovery question was assigned an unrelated queue","text":"The code generator stopped after swapping phones."}
+]

@@ -1,0 +1,8 @@
+{
+  "directive_verified": true,
+  "numbered_sections": 13,
+  "status": "PARTIAL RELEASE",
+  "checkpoint": "priority aging, SQLite v2 lifecycle, browser, live cancellation, classifier MCP and release staging",
+  "resume": "RESUME.md",
+  "gaps": "ACCEPTANCE_MATRIX.csv"
+}

@@ -1,0 +1,10 @@
+{
+  "test_count": 50,
+  "test_selection": "first 50 official-test records sorted by normalized SHA-256",
+  "smoke_steps": 3,
+  "minimum_exact_accuracy_uplift_percentage_points": 5,
+  "comparison": "best measured untrained baseline",
+  "maximum_new_off_taxonomy_outputs": 0,
+  "maximum_relative_inference_latency_increase": 0.20,
+  "default_if_gate_not_met": "retain deterministic-first production routing"
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+command=${1:-help}
+if [[ $# -gt 0 ]]; then shift; fi
+case "$command" in
+  doctor) exec python3 discover.py "$@" ;;
+  bootstrap) exec ./setup-core.sh "$@" ;;
+  run) exec .venv/bin/python verified_cli.py "$@" ;;
+  mcp) exec .venv/bin/python worker.py serve "$@" ;;
+  serve) exec target/debug/v10-runtime "$@" ;;
+  test) exec .venv/bin/python -m pytest -q test_*.py "$@" ;;
+  benchmark) exec .venv/bin/python benchmarks/hir_holdout.py "$@" ;;
+  backup|restore|export|retention) exec .venv/bin/python scripts/receipt_admin.py "$command" "$@" ;;
+  help|-h|--help) printf '%s\n' 'HIR commands: doctor bootstrap run mcp serve test benchmark backup restore export retention' ;;
+  *) printf 'Unknown command: %s\n' "$command" >&2; exit 2 ;;
+esac

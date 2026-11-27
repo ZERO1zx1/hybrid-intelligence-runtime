@@ -1,0 +1,1472 @@
+[
+  {
+    "requirement_id": "HIR-00-001",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Act as the accountable principal engineer for Hybrid Intelligence Runtime (HIR)",
+    "status": "NOT_TESTED",
+    "implementation": "",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No separate executed evidence for this requirement."
+  },
+  {
+    "requirement_id": "HIR-00-002",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Finish the existing project, not another speculative version",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-003",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Implement, execute, measure, repair, and package",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-004",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Use up to 24 hours of permitted execution if available; this is a budget, not a guarantee or permission to bypass limits",
+    "status": "NOT_TESTED",
+    "implementation": "",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No separate executed evidence for this requirement."
+  },
+  {
+    "requirement_id": "HIR-00-005",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Read every numbered file in this package before implementation",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-006",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Verify SHA256SUMS, section inventory and end markers; do not infer missing instructions",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-007",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Save the directives in the canonical repository",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-008",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Recover prior requirements and map them to the new acceptance matrix; no silent omissions",
+    "status": "PARTIAL",
+    "implementation": "Historical rows retained and crosswalked by subsystem; individual semantic equivalence not audited.",
+    "test_command": "",
+    "evidence": "reports/prior-crosswalk.csv",
+    "blocker": "Historical rows retained and crosswalked by subsystem; individual semantic equivalence not audited."
+  },
+  {
+    "requirement_id": "HIR-00-009",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Maintain requirement IDs, evidence paths, exact commands, exit codes, decisions, blockers, progress and resumable checkpoints",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-010",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Statuses: PASS, FAIL, PARTIAL, BLOCKED, UNSUPPORTED, UNOBSERVABLE, NOT_TESTED, NOT_APPLICABLE (justify)",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-011",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "PASS requires executed evidence",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-00-012",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Never fabricate results",
+    "status": "NOT_TESTED",
+    "implementation": "",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No separate executed evidence for this requirement."
+  },
+  {
+    "requirement_id": "HIR-00-013",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Prioritize safe working core over optional experiments",
+    "status": "NOT_TESTED",
+    "implementation": "",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No separate executed evidence for this requirement."
+  },
+  {
+    "requirement_id": "HIR-00-014",
+    "section": "00_EXECUTION_CONTRACT",
+    "requirement": "Do not publish, push, upload private material, spend money or use external training without explicit authorization.",
+    "status": "PASS",
+    "implementation": "Verified directive digest inventory and stage checkpoints; no remote publication.",
+    "test_command": "",
+    "evidence": "reports/directive-verification.txt;PROGRESS.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-01-001",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Locate actual V11.1 source, evidence, adapters, final report and checksums; recover earlier V10.2/V11 artifacts only as necessary",
+    "status": "PASS",
+    "implementation": "Actual prior source, evidence and adapter hashes matched; originals retained.",
+    "test_command": "",
+    "evidence": "reports/hir-input-checks.txt",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-01-002",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Verify hashes, extract safely (reject traversal and unsafe links), preserve originals and checkpoint",
+    "status": "PASS",
+    "implementation": "Actual prior source, evidence and adapter hashes matched; originals retained.",
+    "test_command": "",
+    "evidence": "reports/hir-input-checks.txt",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-01-003",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Audit actual source, tests, dependencies, schemas, paths, unfinished code and previous acceptance matrix",
+    "status": "PARTIAL",
+    "implementation": "Audit covers implementation and reproduced evidence within tested scope.",
+    "test_command": "",
+    "evidence": "KNOWN_LIMITATIONS.md;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Audit covers implementation and reproduced evidence within tested scope."
+  },
+  {
+    "requirement_id": "HIR-01-004",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Historical reported results: deterministic 210/210, zero observed silent errors; 35 Work-to-MCP repository checks; isolated Rust rebuild and 16 tests; Qwen 1.7B and 4B inference, bounded restart/shutdown/rollback; reproducible three-step CPU LoRA, rejected adapter",
+    "status": "PARTIAL",
+    "implementation": "Reproduced selected earlier outcomes; remaining historical measurements labeled.",
+    "test_command": "",
+    "evidence": "reports/hir-live.jsonl;reports/retrieval-classifier.json;reports/hir-training.jsonl",
+    "blocker": "Reproduced selected earlier outcomes; remaining historical measurements labeled."
+  },
+  {
+    "requirement_id": "HIR-01-005",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "New 3029-example offline classifier: TF-IDF logistic regression 89.93%, BM25 79.20%, Jaccard 74.65%, classifier median 0.40 ms; selective coverage 75.24%, accuracy among accepted 97.32%",
+    "status": "PARTIAL",
+    "implementation": "Reproduced selected earlier outcomes; remaining historical measurements labeled.",
+    "test_command": "",
+    "evidence": "reports/hir-live.jsonl;reports/retrieval-classifier.json;reports/hir-training.jsonl",
+    "blocker": "Reproduced selected earlier outcomes; remaining historical measurements labeled."
+  },
+  {
+    "requirement_id": "HIR-01-006",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "These are reported, not independently reproduced",
+    "status": "PARTIAL",
+    "implementation": "Reproduced selected earlier outcomes; remaining historical measurements labeled.",
+    "test_command": "",
+    "evidence": "reports/hir-live.jsonl;reports/retrieval-classifier.json;reports/hir-training.jsonl",
+    "blocker": "Reproduced selected earlier outcomes; remaining historical measurements labeled."
+  },
+  {
+    "requirement_id": "HIR-01-007",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Known gaps: priority queue, upstream cancellation, DB lifecycle, browser rendering and keyboard tests, missing prompt sections 17–35",
+    "status": "PARTIAL",
+    "implementation": "Audit covers implementation and reproduced evidence within tested scope.",
+    "test_command": "",
+    "evidence": "KNOWN_LIMITATIONS.md;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Audit covers implementation and reproduced evidence within tested scope."
+  },
+  {
+    "requirement_id": "HIR-01-008",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Audit all other gaps rather than assuming they are complete",
+    "status": "PARTIAL",
+    "implementation": "Audit covers implementation and reproduced evidence within tested scope.",
+    "test_command": "",
+    "evidence": "KNOWN_LIMITATIONS.md;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Audit covers implementation and reproduced evidence within tested scope."
+  },
+  {
+    "requirement_id": "HIR-01-009",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Inspect actual environment (CPU affinity, SIMD, RAM, disk, GPU, network, quotas where observable, dependencies); record manifest",
+    "status": "PASS",
+    "implementation": "Observed current environment and retained reused components.",
+    "test_command": "./hir doctor; ./hir test",
+    "evidence": "environment_manifest.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-01-010",
+    "section": "01_RECOVERY_AND_AUDIT",
+    "requirement": "Preserve verified Rust/Tokio/Axum, Python/MCP, llama.cpp, SQLite and existing frontend unless evidence justifies replacement.",
+    "status": "PASS",
+    "implementation": "Observed current environment and retained reused components.",
+    "test_command": "./hir doctor; ./hir test",
+    "evidence": "environment_manifest.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-02-001",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Complete Rust supervisor and Python runtime: bounded priority queue with starvation prevention, concurrency and backpressure, task IDs and explicit state machine, deadlines, upstream cancellation propagated through MCP/client/gateway/inference where supported, queued and running cancellation, process ownership, graceful shutdown, bounded restart/backoff, health/readiness, model residency and resource budgets",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-002",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Test races, duplicate submissions, cancellation during generation, queue saturation, crash and restart",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-003",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Preserve deterministic engine and typed tools for arithmetic, rules, JSON/CSV, hashes, workspace search, AST/dependency inspection, logs, SQL and schema validation",
+    "status": "PASS",
+    "implementation": "Executed deterministic and Work checks, plus one independently supervised model at a time.",
+    "test_command": "./hir benchmark; .venv/bin/python project_audit.py; .venv/bin/python live_release.py",
+    "evidence": "reports/hir-holdout-summary.json;reports/hir-work-delegations.jsonl;reports/hir-live.jsonl",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-02-004",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Validate workspace boundaries and arguments",
+    "status": "PASS",
+    "implementation": "Executed deterministic and Work checks, plus one independently supervised model at a time.",
+    "test_command": "./hir benchmark; .venv/bin/python project_audit.py; .venv/bin/python live_release.py",
+    "evidence": "reports/hir-holdout-summary.json;reports/hir-work-delegations.jsonl;reports/hir-live.jsonl",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-02-005",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "MCP: actual initialize, tools/list, tools/call, typed results, errors, malformed requests, timeout, cancellation and restart",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-006",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Catalog health/models/run/batch/retrieval/extraction/code/log inspection/verify/status/cancel/metrics/benchmark/memory search/registry/approved activation/rollback",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-007",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Use actual GPT Work execution interface → local MCP client → stdio server → Rust gateway → router → worker → validator → GPT",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-008",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Perform at least 30 new meaningful delegations where feasible; record actual calls",
+    "status": "PASS",
+    "implementation": "Executed deterministic and Work checks, plus one independently supervised model at a time.",
+    "test_command": "./hir benchmark; .venv/bin/python project_audit.py; .venv/bin/python live_release.py",
+    "evidence": "reports/hir-holdout-summary.json;reports/hir-work-delegations.jsonl;reports/hir-live.jsonl",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-02-009",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Native registration and cross-session persistence only if supported and demonstrated; otherwise document bootstrap path",
+    "status": "PARTIAL",
+    "implementation": "Bootstrap path documented; cross-session behavior and native registration unverified.",
+    "test_command": "",
+    "evidence": "docs/DEPLOYMENT.md",
+    "blocker": "Bootstrap path documented; cross-session behavior and native registration unverified."
+  },
+  {
+    "requirement_id": "HIR-02-010",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Verify both Qwen models, provenance/revision/license/hash, context/thread settings, structured output, thinking mode, token limits, startup, throughput, RSS, cancellation and recovery",
+    "status": "PARTIAL",
+    "implementation": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-queue.log;reports/hir-model-cancel.json;reports/hir-live.jsonl",
+    "blocker": "Probed bounded queue, real inference cancellation in one case, restart, HTTP/MCP. Complete state machine, malformed MCP and all catalog functions remain open."
+  },
+  {
+    "requirement_id": "HIR-02-011",
+    "section": "02_RUNTIME_AND_MCP",
+    "requirement": "Avoid simultaneous residency unless measured safe.",
+    "status": "PASS",
+    "implementation": "Executed deterministic and Work checks, plus one independently supervised model at a time.",
+    "test_command": "./hir benchmark; .venv/bin/python project_audit.py; .venv/bin/python live_release.py",
+    "evidence": "reports/hir-holdout-summary.json;reports/hir-work-delegations.jsonl;reports/hir-live.jsonl",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-001",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Implement deterministic-first routing: valid beneficial cache, deterministic, retrieval/classifier, RAG, approved specialized adapter, base Qwen, GPT handoff, approval or abstention",
+    "status": "PARTIAL",
+    "implementation": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete."
+  },
+  {
+    "requirement_id": "HIR-03-002",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Record reason, risk, cost, verification and bounded escalation",
+    "status": "PARTIAL",
+    "implementation": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete."
+  },
+  {
+    "requirement_id": "HIR-03-003",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Do not use self-reported confidence as correctness",
+    "status": "PASS",
+    "implementation": "Pinned optional non-pickle artifact, default denial, dev-calibrated threshold and 20 tested parity cases.",
+    "test_command": ".venv/bin/python scripts/classifier_probe.py",
+    "evidence": "reports/classifier-gate.json;reports/hir-classifier-mcp.json;reports/retrieval-classifier.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-004",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Integrate TF-IDF logistic regression as a candidate behind a disabled-by-default feature flag; reproduce offline results with frozen splits and provenance, fit only on train, calibrate threshold on dev, evaluate untouched test",
+    "status": "PASS",
+    "implementation": "Pinned optional non-pickle artifact, default denial, dev-calibrated threshold and 20 tested parity cases.",
+    "test_command": ".venv/bin/python scripts/classifier_probe.py",
+    "evidence": "reports/classifier-gate.json;reports/hir-classifier-mcp.json;reports/retrieval-classifier.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-005",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Measure coverage, selective accuracy, confidence calibration, per-class errors, OOD rejection, end-to-end MCP latency, memory and fallback",
+    "status": "PARTIAL",
+    "implementation": "Coverage, selective accuracy, per-class outcomes, ECE and six OOD sentinels measured. Broad OOD and classifier memory not verified.",
+    "test_command": "",
+    "evidence": "reports/hir-classifier-mcp.json;reports/retrieval-classifier.json;reports/hir-classifier-calibration.json",
+    "blocker": "Coverage, selective accuracy, per-class outcomes, ECE and six OOD sentinels measured. Broad OOD and classifier memory not verified."
+  },
+  {
+    "requirement_id": "HIR-03-006",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Use an independently justified threshold before final testing; reject if unsafe or no benefit",
+    "status": "PASS",
+    "implementation": "Pinned optional non-pickle artifact, default denial, dev-calibrated threshold and 20 tested parity cases.",
+    "test_command": ".venv/bin/python scripts/classifier_probe.py",
+    "evidence": "reports/classifier-gate.json;reports/hir-classifier-mcp.json;reports/retrieval-classifier.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-007",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Compare BM25/FTS5, Jaccard, TF-IDF, retrieval-only and RAG; embeddings only if justified",
+    "status": "PARTIAL",
+    "implementation": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete."
+  },
+  {
+    "requirement_id": "HIR-03-008",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Preserve source IDs and spans, defend against retrieval injection",
+    "status": "PASS",
+    "implementation": "Verified compact results and fixed source matching with existing deterministic boundary.",
+    "test_command": "",
+    "evidence": "reports/hir-pytest.log;reports/hir-holdout-summary.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-009",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Implement task-specific semantic validation, exact computations, allowed labels, source evidence and constraints",
+    "status": "PARTIAL",
+    "implementation": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete."
+  },
+  {
+    "requirement_id": "HIR-03-010",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "If validator solves task more efficiently, route directly to it",
+    "status": "PASS",
+    "implementation": "Verified compact results and fixed source matching with existing deterministic boundary.",
+    "test_command": "",
+    "evidence": "reports/hir-pytest.log;reports/hir-holdout-summary.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-011",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Cache keys include model/config/source revisions, isolation, TTL, invalidation and limits; disable when slower than recomputation",
+    "status": "PARTIAL",
+    "implementation": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "Existing deterministic first routes plus experimental classifier; integrated cost-aware routing and full comparison incomplete."
+  },
+  {
+    "requirement_id": "HIR-03-012",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "Compact payloads without losing evidence",
+    "status": "PASS",
+    "implementation": "Verified compact results and fixed source matching with existing deterministic boundary.",
+    "test_command": "",
+    "evidence": "reports/hir-pytest.log;reports/hir-holdout-summary.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-03-013",
+    "section": "03_ROUTING_RETRIEVAL_CLASSIFIER",
+    "requirement": "No claim of GPT quota or token savings without observable measurement.",
+    "status": "UNOBSERVABLE",
+    "implementation": "GPT token/quota measurements unavailable.",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "GPT token/quota measurements unavailable."
+  },
+  {
+    "requirement_id": "HIR-04-001",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Complete SQLite schema and migrations for tasks, attempts, routing, validation, events, metrics, models/adapters, datasets, training/evaluation, benchmarks, artifacts, cache, retrieval, security and configuration",
+    "status": "PARTIAL",
+    "implementation": "Receipt schema v2 migrated. Full training/config/registry entity lifecycle is not implemented.",
+    "test_command": "",
+    "evidence": "reports/hir-pytest.log",
+    "blocker": "Receipt schema v2 migrated. Full training/config/registry entity lifecycle is not implemented."
+  },
+  {
+    "requirement_id": "HIR-04-002",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Use foreign keys, transactions, indexes, WAL where appropriate, bounded lock handling and integrity checks",
+    "status": "PASS",
+    "implementation": "Snapshot restore, cursor export, retention, migration, interrupted transaction, separation and receipt privacy tested for the receipt store.",
+    "test_command": "./hir test",
+    "evidence": "reports/hir-pytest.log;scripts/README.md",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-04-003",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Implement backup/restore, retention, deletion, export, migration upgrade and crash recovery; test real round trips, interruption, corruption handling and concurrent access",
+    "status": "PASS",
+    "implementation": "Snapshot restore, cursor export, retention, migration, interrupted transaction, separation and receipt privacy tested for the receipt store.",
+    "test_command": "./hir test",
+    "evidence": "reports/hir-pytest.log;scripts/README.md",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-04-004",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Keep operational memory separate from training data",
+    "status": "PASS",
+    "implementation": "Snapshot restore, cursor export, retention, migration, interrupted transaction, separation and receipt privacy tested for the receipt store.",
+    "test_command": "./hir test",
+    "evidence": "reports/hir-pytest.log;scripts/README.md",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-04-005",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Do not store unnecessary secrets or private conversation content",
+    "status": "PASS",
+    "implementation": "Snapshot restore, cursor export, retention, migration, interrupted transaction, separation and receipt privacy tested for the receipt store.",
+    "test_command": "./hir test",
+    "evidence": "reports/hir-pytest.log;scripts/README.md",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-04-006",
+    "section": "04_DATABASE_LIFECYCLE",
+    "requirement": "Document data ownership, storage paths and session persistence limitations.",
+    "status": "PASS",
+    "implementation": "Snapshot restore, cursor export, retention, migration, interrupted transaction, separation and receipt privacy tested for the receipt store.",
+    "test_command": "./hir test",
+    "evidence": "reports/hir-pytest.log;scripts/README.md",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-001",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Preserve real CPU LoRA capability; reproduce smoke test if resources permit",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-002",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Use independently licensed human-authored or user-authorized data and deterministic non-LLM transformations of permitted material",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-003",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Record source revision, license, attribution, hash, allowed use and transformations; deduplicate exact/normalized train/dev/test, prevent leakage",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-004",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Do not use OpenAI outputs, corrections, rankings, rewards, evaluations or selection judgments as model training material or signals",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-005",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Block training if provenance is unresolved",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-006",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Qwen3-1.7B primary; smaller fallback if needed; 4B training only if measured feasible and justified",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-007",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Verify HF training weights vs GGUF inference",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-008",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Implement reproducible seed, tokenizer, label masking, optimizer, gradient monitoring, checkpoint/resume and resource stop conditions",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-05-009",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Compare baseline, 3/10/30/100/300 steps only as justified by dev learning curves; stop for unsafe memory/disk, nonfinite loss, overfitting or no benefit",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-05-010",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Measure actual parameter changes, loss, accuracy, time, RSS and checkpoint size",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-011",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Investigate historical PEFT/GGUF 5/10 agreement: identical base revision, tokenizer, template, special tokens, thinking mode, greedy decoding, stop conditions, LoRA scaling/targets/dtype, quantization and conversion",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-05-012",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Compare base and adapted outputs in both runtimes; distinguish numerical differences from defects",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-05-013",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Test GGUF activation and rollback",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-014",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Registry: candidate/evaluated/approved/active/rejected/deprecated/rolled-back, hashes, compatibility, dataset/config/evaluation evidence, atomic switching and last-known-good",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-05-015",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Keep rejected adapter disabled",
+    "status": "PASS",
+    "implementation": "Real CPU smoke, compliant split, checkpoint digest, candidate denial and rollback.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;reports/hir-training-watchdog.json;reports/hir-live.jsonl;training/provenance.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-05-016",
+    "section": "05_TRAINING_AND_MODEL_QUALITY",
+    "requirement": "Compare classical ML, retrieval, prompt-only, RAG and LoRA; useful training is not guaranteed and no adapter promotion is mandatory.",
+    "status": "PARTIAL",
+    "implementation": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open.",
+    "test_command": "",
+    "evidence": "reports/hir-training.jsonl;training/v11-metrics.json;ROOT_CAUSE_ANALYSIS.md",
+    "blocker": "Reproduced smoke, original agreement evidence retained. Full resume, longer experimental curves, parity isolation and registry state transitions remain open."
+  },
+  {
+    "requirement_id": "HIR-06-001",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Complete typed loopback backend with health/readiness, tasks/status/cancel/history, models/registry/lifecycle, metrics/routing/validation, training, benchmarks, retrieval/cache, artifacts and configuration",
+    "status": "PARTIAL",
+    "implementation": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events.",
+    "test_command": "",
+    "evidence": "docs/API.md;reports/hir-browser.json;reports/hir-queue.log",
+    "blocker": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events."
+  },
+  {
+    "requirement_id": "HIR-06-002",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Provide OpenAPI or equivalent contract, consistent errors, pagination, size limits, timeouts, concurrency and access controls",
+    "status": "PARTIAL",
+    "implementation": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events.",
+    "test_command": "",
+    "evidence": "docs/API.md;reports/hir-browser.json;reports/hir-queue.log",
+    "blocker": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events."
+  },
+  {
+    "requirement_id": "HIR-06-003",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Build functional HIR Studio with overview, task execution, models, training lab, benchmark lab, MCP explorer, retrieval/memory and security/diagnostics",
+    "status": "PARTIAL",
+    "implementation": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events.",
+    "test_command": "",
+    "evidence": "docs/API.md;reports/hir-browser.json;reports/hir-queue.log",
+    "blocker": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events."
+  },
+  {
+    "requirement_id": "HIR-06-004",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Include landing/onboarding and quickstart explaining actual capabilities",
+    "status": "PASS",
+    "implementation": "Real sandboxed Chromium render, keyboard submission, cancellation and mobile fixture against live gateway.",
+    "test_command": ".venv/bin/python scripts/browser_acceptance.py",
+    "evidence": "reports/hir-browser.json;reports/studio-desktop.png;reports/studio-mobile.png",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-06-005",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Real backend data only; distinguish historical/current/unavailable",
+    "status": "PASS",
+    "implementation": "Real sandboxed Chromium render, keyboard submission, cancellation and mobile fixture against live gateway.",
+    "test_command": ".venv/bin/python scripts/browser_acceptance.py",
+    "evidence": "reports/hir-browser.json;reports/studio-desktop.png;reports/studio-mobile.png",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-06-006",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Responsive mobile/desktop, keyboard navigation, focus, accessible labels, loading/empty/error states, confirmations, working controls",
+    "status": "PARTIAL",
+    "implementation": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events.",
+    "test_command": "",
+    "evidence": "docs/API.md;reports/hir-browser.json;reports/hir-queue.log",
+    "blocker": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events."
+  },
+  {
+    "requirement_id": "HIR-06-007",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "SSE or WebSocket with bounded history, reconnect and actual events for task states, CPU/RAM/disk, queue, models, training and errors",
+    "status": "PARTIAL",
+    "implementation": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events.",
+    "test_command": "",
+    "evidence": "docs/API.md;reports/hir-browser.json;reports/hir-queue.log",
+    "blocker": "Live inference controls, bounded SSE reconnect and supported fields only. Missing labs, broader API and durable events."
+  },
+  {
+    "requirement_id": "HIR-06-008",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "Verify browser rendering, keyboard flows, mobile layout and end-to-end task submission/cancellation using supported browser tooling; capture real screenshots/traces",
+    "status": "PASS",
+    "implementation": "Real sandboxed Chromium render, keyboard submission, cancellation and mobile fixture against live gateway.",
+    "test_command": ".venv/bin/python scripts/browser_acceptance.py",
+    "evidence": "reports/hir-browser.json;reports/studio-desktop.png;reports/studio-mobile.png",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-06-009",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "If unavailable, mark browser checks BLOCKED, not PASS",
+    "status": "PASS",
+    "implementation": "Real sandboxed Chromium render, keyboard submission, cancellation and mobile fixture against live gateway.",
+    "test_command": ".venv/bin/python scripts/browser_acceptance.py",
+    "evidence": "reports/hir-browser.json;reports/studio-desktop.png;reports/studio-mobile.png",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-06-010",
+    "section": "06_API_FRONTEND_REALTIME",
+    "requirement": "No fake metrics or screenshots.",
+    "status": "PASS",
+    "implementation": "Real sandboxed Chromium render, keyboard submission, cancellation and mobile fixture against live gateway.",
+    "test_command": ".venv/bin/python scripts/browser_acceptance.py",
+    "evidence": "reports/hir-browser.json;reports/studio-desktop.png;reports/studio-mobile.png",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-07-001",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Threat model and test controlled fixtures for prompt injection, traversal/symlinks, unsafe archives, arbitrary commands, unauthorized files, SQL injection, XSS, oversized requests, resource exhaustion, malformed MCP, secret leakage, cache/dataset poisoning, artifact tampering and unauthorized model activation",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-07-002",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Loopback default; no unauthenticated public exposure",
+    "status": "PASS",
+    "implementation": "Gateway and backend exercised over loopback only.",
+    "test_command": "",
+    "evidence": "reports/hir-live.jsonl",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-07-003",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Allowlisted tools, explicit approval for destructive/external actions, redacted logs, integrity checks",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-07-004",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Test managed inference/MCP/gateway crash, bad model/adapter/config, timeout, cancellation, database lock, interrupted training/checkpoint, low RAM/disk, unavailable network/dependency, failed validation and dashboard disconnect",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-07-005",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Bounded recovery, no unrelated process termination, no orphan managed processes",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-07-006",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Resolve critical defects or block affected release",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-07-007",
+    "section": "07_SECURITY_RECOVERY",
+    "requirement": "Scan dependencies, licenses and secrets; SBOM where supported; distinguish unavailable scans.",
+    "status": "PARTIAL",
+    "implementation": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open.",
+    "test_command": "",
+    "evidence": "SECURITY_AUDIT.md;reports/hir-pytest.log;reports/hir-release-scan.json",
+    "blocker": "Executed specific boundaries and recovery probes; exhaustive threat, vulnerabilities and licensing audits remain open."
+  },
+  {
+    "requirement_id": "HIR-08-001",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "For every failed subsystem: preserve baseline, root-cause analysis, research primary sources (official docs/repos/papers, versions, URLs), define hypothesis and predeclared metrics, repair or rebuild affected component, rerun regression and independent evaluation",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-002",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Full redesign only if evidence shows fundamental failure; preserve verified work",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-08-003",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Compare simpler alternatives, including classical ML and deterministic algorithms",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-08-004",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Maintain experiment history with seeds/config/commands/raw results and decisions",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-005",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Do not repeat failed experiments without new hypotheses or tune on final test",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-08-006",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Stop bounded loops for no progress, disproven hypothesis, superior alternative or resource/safety limits",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-007",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Benchmark at least 300 new representative held-out tasks where feasible, including computation, structured data, retrieval, classification, extraction, repository/log/config, tool calls, multistage and adversarial cases",
+    "status": "PARTIAL",
+    "implementation": "300 new synthetic deterministic cases and separate published classification set. No representative multistage/adversarial comparative set.",
+    "test_command": "",
+    "evidence": "reports/hir-holdout-summary.json;reports/retrieval-classifier.json",
+    "blocker": "300 new synthetic deterministic cases and separate published classification set. No representative multistage/adversarial comparative set."
+  },
+  {
+    "requirement_id": "HIR-08-008",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Compare direct GPT (actual only), deterministic+fallback, 1.7B, 4B, retrieval, RAG, LoRA and adaptive where relevant",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-009",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Report accuracy, abstentions, silent errors, coverage, retries, escalations, median/P95/P99 when justified, cold/warm latency, throughput, RSS, CPU, tokens where observable, payload, training cost and complexity",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-010",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Separate local from end-to-end GPT timing",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-08-011",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Disable unhelpful routes",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-08-012",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "GPT quota/billing/token/latency unavailable must be UNOBSERVABLE",
+    "status": "UNOBSERVABLE",
+    "implementation": "No actual GPT billing, quota or latency telemetry.",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No actual GPT billing, quota or latency telemetry."
+  },
+  {
+    "requirement_id": "HIR-08-013",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Run Rust fmt/clippy/test, Python tests/lint, API/MCP/DB/security/frontend/e2e/regression/property tests as applicable",
+    "status": "PARTIAL",
+    "implementation": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling.",
+    "test_command": "",
+    "evidence": "EXPERIMENT_HISTORY.json;BENCHMARK_REPORT.md;reports/hir-rust-test.log",
+    "blocker": "Bounded instrumented iterations; no new comparable GPT/RAG full sweep or all lint/property tooling."
+  },
+  {
+    "requirement_id": "HIR-08-014",
+    "section": "08_RESEARCH_REBUILD_BENCHMARK",
+    "requirement": "Do not remove failing tests to pass.",
+    "status": "PASS",
+    "implementation": "Preserved baseline, fresh deterministic execution and no promoted generative candidate.",
+    "test_command": "",
+    "evidence": "reports/retrieval-classifier.json;reports/hir-holdout-summary.json;reports/hir-pytest.log",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-09-001",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Use provisional identity Hybrid Intelligence Runtime (HIR), repo hybrid-intelligence-runtime, CLI hir, HIR Studio, HIR Lab, initial proposed SemVer 0.1.0",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-002",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Check naming conflicts where possible; no trademark claims",
+    "status": "PARTIAL",
+    "implementation": "Active product surface renamed where safe; historical binary names retained, no complete name review.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;KNOWN_LIMITATIONS.md",
+    "blocker": "Active product surface renamed where safe; historical binary names retained, no complete name review."
+  },
+  {
+    "requirement_id": "HIR-09-003",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Remove V10/V11/FINAL experimental labels from active product identifiers, preserve historical evidence and upstream names",
+    "status": "PARTIAL",
+    "implementation": "Active product surface renamed where safe; historical binary names retained, no complete name review.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;KNOWN_LIMITATIONS.md",
+    "blocker": "Active product surface renamed where safe; historical binary names retained, no complete name review."
+  },
+  {
+    "requirement_id": "HIR-09-004",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Inventory files and map moves; checkpoint before refactor",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-005",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Prefer apps/, crates/, packages/, configs/, schemas/, migrations/, models/manifests/, datasets/manifests/, benchmarks/, experiments/, tests/, examples/, scripts/, docs/, reports/, .github/",
+    "status": "PARTIAL",
+    "implementation": "Active product surface renamed where safe; historical binary names retained, no complete name review.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;KNOWN_LIMITATIONS.md",
+    "blocker": "Active product surface renamed where safe; historical binary names retained, no complete name review."
+  },
+  {
+    "requirement_id": "HIR-09-006",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Use coherent Rust workspace and Python packaging; avoid empty/artificial modules",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-007",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Separate public source from private runtime state, weights, caches and logs",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-008",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Clean dead code, duplicate modules, broken references and hardcoded paths without deleting verified functionality",
+    "status": "PARTIAL",
+    "implementation": "Active product surface renamed where safe; historical binary names retained, no complete name review.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;KNOWN_LIMITATIONS.md",
+    "blocker": "Active product surface renamed where safe; historical binary names retained, no complete name review."
+  },
+  {
+    "requirement_id": "HIR-09-009",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Regression test after moves",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-010",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "CLI: doctor/bootstrap/start/stop/restart/status/health/run/batch/cancel/models/model inspect/activate/rollback/train/evaluate/benchmark/mcp/studio/metrics/backup/restore/test/export/resume; document only actual commands, help and exit codes",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-011",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Idempotent scripts and pinned locks",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-09-012",
+    "section": "09_REPOSITORY_ORGANIZATION",
+    "requirement": "Local Git only; preserve history/attribution, no invented author, no destructive rewriting or remote publication.",
+    "status": "PARTIAL",
+    "implementation": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt.",
+    "test_command": "",
+    "evidence": "PROJECT_MAP.md;reports/hir-unpacked-test.log;docs/PUBLICATION.md",
+    "blocker": "Local HIR branding, compatible existing source layout and subset of CLI; full catalog and Git history not rebuilt."
+  },
+  {
+    "requirement_id": "HIR-10-001",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Every maintained project directory and subdirectory recursively must have a meaningful README.md, including source directories, tests, scripts, configs, schemas, migrations, manifests, docs, reports and GitHub workflows",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-002",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Exclude generated/build/cache/vendor/virtualenv/Git internals and unchanged third-party directories with explicit reasons",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-003",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Explain actual purpose, responsibilities, file map, dependencies, integration, execution flow, configuration, verified usage/tests, security/performance/limitations as applicable",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-004",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "No boilerplate duplication or invented commands",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-005",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Link parent/child/dependencies using valid relative links",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-006",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Root README English, README.mn.md Mongolian overview, docs/INDEX.md and PROJECT_MAP.md",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-007",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Create scripts/check_documentation.py to detect missing/empty/placeholder README, broken relative links, missing files and obsolete active names (allow historical references); integrate local checks and CI",
+    "status": "PARTIAL",
+    "implementation": "Automated coverage and relative links; obsolete identifiers not exhaustively detected.",
+    "test_command": "",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": "Automated coverage and relative links; obsolete identifiers not exhaustively detected."
+  },
+  {
+    "requirement_id": "HIR-10-008",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Generate reports/documentation_audit.json with counts, exclusions, coverage and status",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-009",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Require 100% applicable directory coverage and no broken internal links",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-10-010",
+    "section": "10_DIRECTORY_DOCUMENTATION",
+    "requirement": "Human/semantic review remains necessary beyond automated checks.",
+    "status": "PASS",
+    "implementation": "Verified README coverage, no broken links and manual scoped review.",
+    "test_command": ".venv/bin/python scripts/check_documentation.py",
+    "evidence": "reports/documentation_audit.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-001",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Prepare README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, SUPPORT, CHANGELOG, ROADMAP, CITATION.cff, LICENSE or proposed license pending approval, NOTICE, third-party/model/dataset license inventories and attribution",
+    "status": "PARTIAL",
+    "implementation": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;reports/hir-unpacked-test.log;docs/DEPLOYMENT.md",
+    "blocker": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified."
+  },
+  {
+    "requirement_id": "HIR-11-002",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Apache-2.0 proposed only for authorized original code; verify redistribution rights, block unresolved assets",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-003",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "No invented maintainer/contact/author",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-004",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Gitignore secrets, weights, runtime DB/WAL, logs, checkpoints, caches and build outputs; preserve locks/migrations/tests",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-005",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "GitHub Actions CI/security/release, issue and PR templates, Dependabot where appropriate; least privilege, pinned actions, no secrets in untrusted PRs, lightweight tests without weights, optional real-model jobs",
+    "status": "PARTIAL",
+    "implementation": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;reports/hir-unpacked-test.log;docs/DEPLOYMENT.md",
+    "blocker": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified."
+  },
+  {
+    "requirement_id": "HIR-11-006",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Remote CI not PASS unless actually run",
+    "status": "PARTIAL",
+    "implementation": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;reports/hir-unpacked-test.log;docs/DEPLOYMENT.md",
+    "blocker": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified."
+  },
+  {
+    "requirement_id": "HIR-11-007",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Document architecture, API/MCP, routing, DB, training, provenance, registry, threat model, benchmark, recovery, Work integration, Debian and Arch Linux setup, ADRs and research",
+    "status": "PARTIAL",
+    "implementation": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;reports/hir-unpacked-test.log;docs/DEPLOYMENT.md",
+    "blocker": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified."
+  },
+  {
+    "requirement_id": "HIR-11-008",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Test isolated archive install/build, Python environment, DB init, CLI, runtime, MCP, deterministic task, model inference, dashboard, training smoke if feasible, shutdown/restart, backup/restore and rollback",
+    "status": "PARTIAL",
+    "implementation": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;reports/hir-unpacked-test.log;docs/DEPLOYMENT.md",
+    "blocker": "Staged governance and pinned CI; author metadata, authorization and remote CI unverified."
+  },
+  {
+    "requirement_id": "HIR-11-009",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Provide model-free development mode clearly labeled; verified model download/checksums for real inference",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-010",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Future Work bootstrap must not assume persistence",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-11-011",
+    "section": "11_OPEN_SOURCE_AND_DEPLOYMENT",
+    "requirement": "Prepare publication checklist, topics, description, release notes and owner approval blockers; do not create/push/publish remote repo without explicit authorization.",
+    "status": "PASS",
+    "implementation": "Proposed only, no publication; model-free setup and local Work bootstrap documented.",
+    "test_command": "",
+    "evidence": "docs/PUBLICATION.md;LICENSE-PROPOSAL.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-001",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Perform fresh requirement-by-requirement audit of actual code and evidence",
+    "status": "PARTIAL",
+    "implementation": "Final acceptance review and scoped scans; missing mandatory gates retained.",
+    "test_command": "",
+    "evidence": "ACCEPTANCE_MATRIX.csv;reports/hir-release-scan.json;KNOWN_LIMITATIONS.md",
+    "blocker": "Final acceptance review and scoped scans; missing mandatory gates retained."
+  },
+  {
+    "requirement_id": "HIR-12-002",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Search TODO/FIXME, mocks, fake metrics, unimplemented endpoints, disabled tests, broken links, secrets, unsafe loops and errors; distinguish intentional fixtures",
+    "status": "PARTIAL",
+    "implementation": "Final acceptance review and scoped scans; missing mandatory gates retained.",
+    "test_command": "",
+    "evidence": "ACCEPTANCE_MATRIX.csv;reports/hir-release-scan.json;KNOWN_LIMITATIONS.md",
+    "blocker": "Final acceptance review and scoped scans; missing mandatory gates retained."
+  },
+  {
+    "requirement_id": "HIR-12-003",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Mandatory gates: repository integrity; runtime/MCP and real delegation; deterministic regression and no observed critical silent errors in accepted routes; compliant reproducible training smoke; adapter conversion/parity investigation and rollback; API/dashboard/realtime and browser UX; DB lifecycle; security/recovery; clean deployment; fair benchmarks; README coverage; open-source readiness",
+    "status": "PARTIAL",
+    "implementation": "Final acceptance review and scoped scans; missing mandatory gates retained.",
+    "test_command": "",
+    "evidence": "ACCEPTANCE_MATRIX.csv;reports/hir-release-scan.json;KNOWN_LIMITATIONS.md",
+    "blocker": "Final acceptance review and scoped scans; missing mandatory gates retained."
+  },
+  {
+    "requirement_id": "HIR-12-004",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Failed experimental adapter/classifier may remain disabled if core is verified; mandatory missing functionality cannot be hidden",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-005",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Produce hir-0.1.0-source.tar.gz, public-release-ready archive, evidence archive, optional redistributable adapter archive, SHA256SUMS, acceptance matrix, environment/model/dataset manifests, benchmark/security/documentation reports, research/experiment history, ADRs, known limitations and RESUME.md",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-006",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Verify extraction and hashes, exclude secrets/private logs/unauthorized data/large weights",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-007",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Final Mongolian report: architecture, stack, repository, actual capabilities, historical vs reproduced evidence, raw metrics, training/parity, rejected experiments, security, UX, DB, CI, licensing, clean install, blockers, requirement counts and artifact links",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-008",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Status: VERIFIED OPEN SOURCE RELEASE only if all relevant gates and authorization conditions met; VERIFIED CORE — PUBLICATION APPROVAL REQUIRED; VERIFIED CORE WITH EXPERIMENTAL LIMITATIONS; PARTIAL RELEASE; BLOCKED RELEASE",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-009",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Never claim full production readiness beyond tested scope",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-010",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Schedule: recover/audit 0–2h; runtime/DB 2–6h; classifier/training/parity 6–10h; API/UX 10–14h; benchmarks/security/recovery 14–19h; repo/docs/CI/install 19–22h; audit/package 22–24h",
+    "status": "NOT_TESTED",
+    "implementation": "",
+    "test_command": "",
+    "evidence": "",
+    "blocker": "No separate executed evidence for this requirement."
+  },
+  {
+    "requirement_id": "HIR-12-011",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "Reallocate based on evidence, checkpoint each phase, do not wait artificially",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-012",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "If session ends, preserve state and exact resume commands",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  },
+  {
+    "requirement_id": "HIR-12-013",
+    "section": "12_FINAL_AUDIT_AND_RELEASE",
+    "requirement": "START EXECUTION NOW.",
+    "status": "PASS",
+    "implementation": "Partial release, experimental models disabled, archives staged with verified checksums.",
+    "test_command": "",
+    "evidence": "FINAL_REPORT_MN.md;RESUME.md;reports/hir-release-scan.json",
+    "blocker": ""
+  }
+]

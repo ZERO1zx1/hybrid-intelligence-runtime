@@ -1,0 +1,5 @@
+# 00 EXECUTION CONTRACT
+
+Act as the accountable principal engineer for Hybrid Intelligence Runtime (HIR). Finish the existing project, not another speculative version. Implement, execute, measure, repair, and package. Use up to 24 hours of permitted execution if available; this is a budget, not a guarantee or permission to bypass limits. Read every numbered file in this package before implementation. Verify SHA256SUMS, section inventory and end markers; do not infer missing instructions. Save the directives in the canonical repository. Recover prior requirements and map them to the new acceptance matrix; no silent omissions. Maintain requirement IDs, evidence paths, exact commands, exit codes, decisions, blockers, progress and resumable checkpoints. Statuses: PASS, FAIL, PARTIAL, BLOCKED, UNSUPPORTED, UNOBSERVABLE, NOT_TESTED, NOT_APPLICABLE (justify). PASS requires executed evidence. Never fabricate results. Prioritize safe working core over optional experiments. Do not publish, push, upload private material, spend money or use external training without explicit authorization.
+
+END_SECTION_00_EXECUTION_CONTRACT

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIR Studio</title>
+<style>
+:root { color-scheme:light dark; font:17px system-ui }
+body { margin:2rem auto; padding:0 1rem; max-width:42rem }
+h1 { font-size:clamp(1.7rem,6vw,2.6rem) }
+dl { border:1px solid GrayText; border-radius:.6rem; padding:1rem 1.25rem }
+dt { font-weight:650; margin-top:.75rem }
+dt:first-child { margin-top:0 }
+dd { margin:.25rem 0 .75rem; overflow-wrap:anywhere }
+button { padding:.6rem 1rem; font:inherit }
+button:focus-visible { outline:3px solid Highlight; outline-offset:3px }
+</style>
+<main>
+<h1>HIR Studio</h1>
+<dl>
+<dt>Inference</dt><dd id="status" role="status">Checking</dd>
+<dt>Model</dt><dd id="model">Checking</dd>
+<dt>Available memory</dt><dd id="memory">Checking</dd>
+<dt>Requests</dt><dd id="queue">Live stream unavailable</dd>
+</dl>
+<button id="refresh" type="button">Refresh status</button>
+<section aria-labelledby="run-heading">
+<h2 id="run-heading">Run a local inference task</h2>
+<form id="task-form">
+<label for="prompt">Prompt</label><br>
+<textarea id="prompt" rows="5" maxlength="5000" required></textarea><br>
+<button id="submit" type="submit">Run</button>
+<button id="cancel" type="button" disabled>Cancel request</button>
+</form>
+<p id="result" role="status"></p>
+</section>
+</main>
+<script>
+const output = id => document.getElementById(id);
+async function refresh() {
+  output('refresh').disabled = true;
+  try {
+    const response = await fetch('/health', {cache:'no-store'});
+    const data = await response.json();
+    output('status').textContent = data.ready ? 'Ready' : 'Unavailable';
+    output('model').textContent = data.model || 'Unavailable';
+    output('memory').textContent = (data.available_memory_bytes / 2**30).toFixed(2) + ' GiB';
+  } catch {
+    for (const field of ['status','model','memory']) output(field).textContent = 'Unavailable';
+  } finally {
+    output('refresh').disabled = false;
+  }
+}
+output('refresh').addEventListener('click',refresh);
+refresh();
+if (typeof EventSource !== 'undefined') {
+  const stream = new EventSource('/events');
+  stream.addEventListener('snapshot', ({data}) => {
+    const snapshot = JSON.parse(data);
+    output('queue').textContent = `${snapshot.active} active, ${snapshot.queued} waiting`;
+    output('memory').textContent = (snapshot.available_memory_bytes / 2**30).toFixed(2) + ' GiB';
+  });
+  stream.onerror = () => { output('queue').textContent = 'Reconnecting'; };
+}
+const form = output('task-form');
+if (form) {
+  let current;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (current) return;
+    current = crypto.randomUUID();
+    output('result').textContent = 'Submitting';
+    output('submit').disabled = true;
+    output('cancel').disabled = false;
+    try {
+      const response = await fetch('/v1/chat/completions', {
+        method:'POST', headers:{'Content-Type':'application/json','X-Task-Id':current},
+        body:JSON.stringify({ messages:[{role:'user',content:output('prompt').value}],
+          max_tokens:128,temperature:0,chat_template_kwargs:{enable_thinking:false} }),
+      });
+      const result = response.ok ? await response.json() : null;
+      output('result').textContent = result ? result.choices?.[0]?.message?.content ?? 'No text returned'
+        : response.status === 409 ? 'Request cancelled or conflicted' : `Request failed (${response.status})`;
+    } catch {
+      output('result').textContent = 'Gateway unavailable';
+    } finally {
+      current = undefined;
+      output('submit').disabled = false;
+      output('cancel').disabled = true;
+    }
+  });
+  output('cancel').addEventListener('click', async () => {
+    if (!current) return;
+    try {
+      const response = await fetch('/tasks/' + encodeURIComponent(current), {method:'DELETE'});
+      if (!response.ok && current) output('result').textContent = 'Task not ready for cancellation';
+    } catch {
+      if (current) output('result').textContent = 'Cancellation unavailable';
+    }
+  });
+}
+</script>
+</html>

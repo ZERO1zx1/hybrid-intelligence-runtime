@@ -1,0 +1,50 @@
+{
+  "source": "https://github.com/PolyAI-LDN/task-specific-datasets",
+  "revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "license": "CC-BY-4.0",
+  "attribution": "PolyAI, BANKING77 (Casanueva et al., 2020). Preserve license and identify deterministic split/deduplication changes.",
+  "acquired_utc": "2026-11-27",
+  "provenance": "Publisher-provided expert-authored utterances and intent labels",
+  "allowed_use": "Offline research on informational intent classification; no financial action",
+  "transformations": "Mechanical normalization and hash deduplication; publisher text and category bytes unchanged",
+  "split": "Official test has priority. Publisher train rows split by normalized SHA-256 modulo 10, with residue 0 assigned to dev. Each split sorted by hash.",
+  "removed_duplicate_normalized_sha256": [
+    "0147a7ca0ad72b724222d4582045df0d0135832f1412c58ccd66cd11edd08922",
+    "2107174e94dc3e0d4378996d0aafd1b555d5c15eea69faf1e69cc942808ee102",
+    "24bd034c841f06f13737ed7127ae297d3ab5929dfe157811d10c5f72392dd767",
+    "535668fa083e7033cfca4edcb4146af37a56423f4fd884d63c6bb669f95830f0",
+    "600a500ca2ec44d61d62ef0eb2ca9ffaf2be57eaee753128f08ad7936b6da075",
+    "63e218aa0850510d23de271f4314b124f6288a7b5a3fe8caa42d58619edef3af",
+    "6ab160b14fccaeb716e2895a2cd202e2c97b0b192a26e93f7922c1fbc3f8840c",
+    "6fba0bce5eedd0fb815f52d1818ca8be0911639b753679ec4e9a2c6bce4180a5",
+    "724afa94f9a0ca7f0ae029058e1777a0f0ff81b9e3a6bba35ba95f77f12efaf3",
+    "767c4b5d0eec3a9caea346f0e0ff4910af9d2d66453d0738b470312ae8d67913",
+    "91033b11cacda0cddef1c37d3a28988e0433f7ad95d4da5ce964c5188dbb0bfb",
+    "b2deffd6582e84c7703f24d7c6a79d999ca72bf9f9bed7ff573f56492142bb1a"
+  ],
+  "files": {
+    "train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+    "test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "categories.json": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63",
+    "LICENSE": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+  },
+  "generated": {
+    "train": {
+      "rows": 8989,
+      "sha256": "fa176905e462750f894e37328183b98578862f69aa4eea163d65f2aceb81cb16"
+    },
+    "dev": {
+      "rows": 1003,
+      "sha256": "61728f50183a2ca37590a0d5e0b597a3eea97b469f4e506ab117ec6c37ebc2f8"
+    },
+    "test": {
+      "rows": 3079,
+      "sha256": "f75f98d84cec739e566c53d4d08259b5e9b34ce08b1187c668909f4b51038293"
+    }
+  },
+  "base_model": {
+    "repository": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "license": "Apache-2.0"
+  }
+}

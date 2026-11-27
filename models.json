@@ -1,0 +1,25 @@
+{
+  "engine_revision": "a07831a0081f00077b3cf676514c45e34167126c",
+  "models": [
+    {
+      "repository": "Qwen/Qwen3-4B-GGUF",
+      "upstream_model": "Qwen/Qwen3-4B",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "format": "GGUF Q4_K_M",
+      "license": "Apache-2.0",
+      "bytes": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+    },
+    {
+      "repository": "ggml-org/Qwen3-1.7B-GGUF",
+      "upstream_model": "Qwen/Qwen3-1.7B",
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "format": "GGUF Q4_K_M",
+      "license": "Apache-2.0",
+      "bytes": 1282439264,
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb"
+    }
+  ]
+}
