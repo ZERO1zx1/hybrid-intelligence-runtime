@@ -1,8 +1,6 @@
+use crate::journal::{Journal, TaskEvent};
 use axum::http::StatusCode;
-use std::sync::{
-    Arc, Mutex,
-    atomic::{AtomicU64, Ordering},
-};
+use std::sync::{Arc, Mutex};
 use tokio::sync::watch;
 
 struct Entry {
@@ -17,17 +15,17 @@ pub struct Scheduler {
     entries: Mutex<Vec<Entry>>,
     capacity: usize,
     changes: watch::Sender<()>,
-    next_id: AtomicU64,
+    journal: Mutex<Journal>,
 }
 
 impl Scheduler {
-    pub fn new(max_waiting: usize) -> Arc<Self> {
+    pub fn new(max_waiting: usize, journal: Journal) -> Arc<Self> {
         let (changes, _) = watch::channel(());
         Arc::new(Self {
             entries: Mutex::new(Vec::new()),
             capacity: max_waiting + 1,
             changes,
-            next_id: AtomicU64::new(1),
+            journal: Mutex::new(journal),
         })
     }
 
@@ -43,7 +41,12 @@ impl Scheduler {
                 id.to_owned()
             }
             Some(_) => return Err(StatusCode::BAD_REQUEST),
-            None => format!("generated:{}", self.next_id.fetch_add(1, Ordering::Relaxed)),
+            None => self
+                .journal
+                .lock()
+                .unwrap()
+                .generated_id()
+                .map_err(storage_error)?,
         };
         let mut entries = self.entries.lock().unwrap();
         if entries.iter().any(|entry| entry.id == id) {
@@ -52,6 +55,7 @@ impl Scheduler {
         if entries.len() >= self.capacity {
             return Err(StatusCode::TOO_MANY_REQUESTS);
         }
+        self.record(&id, "queued")?;
         entries.push(Entry {
             id: id.clone(),
             priority,
@@ -63,6 +67,7 @@ impl Scheduler {
         Ok(Ticket {
             scheduler: self.clone(),
             id,
+            finalized: false,
         })
     }
 
@@ -97,20 +102,61 @@ impl Scheduler {
             })
     }
 
-    pub fn cancel(&self, id: &str) -> bool {
+    pub fn durable_status(&self, id: &str) -> Result<Option<String>, StatusCode> {
+        self.journal
+            .lock()
+            .unwrap()
+            .status(id)
+            .map_err(storage_error)
+    }
+
+    pub fn cursor_bounds(&self) -> Result<(i64, i64), StatusCode> {
+        self.journal
+            .lock()
+            .unwrap()
+            .cursor_bounds()
+            .map_err(storage_error)
+    }
+
+    pub fn events(&self, after: i64, limit: u16) -> Result<Vec<TaskEvent>, StatusCode> {
+        self.journal
+            .lock()
+            .unwrap()
+            .events(after, limit)
+            .map_err(storage_error)
+    }
+
+    fn record(&self, id: &str, status: &str) -> Result<(), StatusCode> {
+        self.journal
+            .lock()
+            .unwrap()
+            .record(id, status)
+            .map_err(storage_error)
+    }
+
+    pub fn cancel(&self, id: &str) -> Result<bool, StatusCode> {
         let mut entries = self.entries.lock().unwrap();
         let Some(entry) = entries.iter_mut().find(|entry| entry.id == id) else {
-            return false;
+            return Ok(false);
         };
-        entry.cancelled = true;
-        self.changes.send_replace(());
-        true
+        if !entry.cancelled {
+            self.record(id, "cancelling")?;
+            entry.cancelled = true;
+            self.changes.send_replace(());
+        }
+        Ok(true)
     }
+}
+
+fn storage_error(error: rusqlite::Error) -> StatusCode {
+    tracing::error!(%error, "task journal operation failed");
+    StatusCode::SERVICE_UNAVAILABLE
 }
 
 pub struct Ticket {
     scheduler: Arc<Scheduler>,
     id: String,
+    finalized: bool,
 }
 
 impl Ticket {
@@ -148,6 +194,7 @@ impl Ticket {
                         })
                         .map(|(index, _)| index);
                     if best == Some(me) {
+                        self.scheduler.record(&self.id, "active")?;
                         for entry in &mut entries[..me] {
                             if !entry.cancelled {
                                 entry.bypasses = entry.bypasses.saturating_add(1);
@@ -163,6 +210,22 @@ impl Ticket {
         }
     }
 
+    pub fn finish(&mut self, status: &'static str) -> Result<(), StatusCode> {
+        let mut entries = self.scheduler.entries.lock().unwrap();
+        let cancelled = entries
+            .iter()
+            .any(|entry| entry.id == self.id && entry.cancelled);
+        self.scheduler
+            .record(&self.id, if cancelled { "cancelled" } else { status })?;
+        entries.retain(|entry| entry.id != self.id);
+        self.finalized = true;
+        self.scheduler.changes.send_replace(());
+        if cancelled {
+            return Err(StatusCode::CONFLICT);
+        }
+        Ok(())
+    }
+
     pub async fn cancelled(&self) {
         let mut changes = self.scheduler.changes.subscribe();
         while self.scheduler.status(&self.id) != Some("cancelling") {
@@ -173,12 +236,14 @@ impl Ticket {
 
 impl Drop for Ticket {
     fn drop(&mut self) {
-        self.scheduler
-            .entries
-            .lock()
-            .unwrap()
-            .retain(|entry| entry.id != self.id);
-        self.scheduler.changes.send_replace(());
+        if !self.finalized && self.finish("interrupted").is_err() && !self.finalized {
+            self.scheduler
+                .entries
+                .lock()
+                .unwrap()
+                .retain(|entry| entry.id != self.id);
+            self.scheduler.changes.send_replace(());
+        }
     }
 }
 
@@ -188,7 +253,7 @@ mod tests {
 
     #[tokio::test]
     async fn older_low_priority_task_cannot_be_bypassed_forever() {
-        let queue = Scheduler::new(3);
+        let queue = Scheduler::new(3, Journal::in_memory());
         let initial = queue.admit(Some("initial"), 2).unwrap();
         initial.ready().await.unwrap();
         let old = queue.admit(Some("old"), 0).unwrap();

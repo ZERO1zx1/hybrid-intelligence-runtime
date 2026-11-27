@@ -41,8 +41,8 @@ async def main():
         model=Path(tmp)/"model"
         model.touch()
         process=await asyncio.create_subprocess_exec("target/debug/v10-runtime","--binary",str(driver),
-            "--model",str(model),"--port","18094","--backend-port","18215","--max-waiting","3",
-            "--timeout-ms","4000","--restart-limit","0",stderr=asyncio.subprocess.DEVNULL)
+            "--model",str(model),"--task-journal",str(Path(tmp)/"gateway.sqlite3"),"--port","18094","--backend-port","18215","--max-waiting","3",
+            "--timeout-ms","4000","--restart-limit","0",stdout=asyncio.subprocess.DEVNULL,stderr=asyncio.subprocess.DEVNULL)
         try:
             async with AsyncExitStack() as stack:
                 client=await stack.enter_async_context(httpx.AsyncClient(base_url="http://127.0.0.1:18094",
@@ -114,7 +114,7 @@ async def main():
                 assert (await client.delete("/tasks/active-cancel")).status_code==202
                 assert await running==409
                 assert await post("next")==200
-                assert (await client.get("/tasks/next")).status_code==404
+                assert (await client.get("/tasks/next")).json()["status"]=="completed"
                 assert await post("bad-priority",3)==400
                 print(json.dumps(dict(priority_fifo_order=order[:4],queue_full=429,duplicate_id=409,
                                      queued_cancel=409,active_cancel=409,next_request=200, mcp_protocol=init.protocolVersion,sse_reconnect_snapshots=[initial,occupied])))

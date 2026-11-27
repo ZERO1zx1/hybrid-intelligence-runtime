@@ -10,3 +10,19 @@
 
 - [Axum 0.8.9 SSE](https://docs.rs/axum/0.8.9/axum/response/sse/). Verified bounded, reconnectable snapshot transport.
 - [SQLite online backup](https://sqlite.org/backup.html). Source for backend snapshot semantics; restoration publishes a new path rather than replacing an active DB.
+
+## Continuation research
+
+- [SQLite transactional guarantees](https://www.sqlite.org/transactional.html)
+  and [WAL](https://sqlite.org/wal.html) informed the transition-and-event transaction.
+- [SQLite Online Backup API](https://sqlite.org/backup.html) informed backups
+  of a database being written by the gateway.
+- [WHATWG Server-Sent Events](https://html.spec.whatwg.org/dev/server-sent-events.html)
+  defines event IDs and reconnect cursors.
+- [OWASP WSTG DNS rebinding](https://wstg.owasp.org/latest/15-Client-side/19-DNS_Rebinding/)
+  informed the HTTP Host and Origin restrictions.
+- [Pinned llama.cpp server reference](https://github.com/ggml-org/llama.cpp/blob/a07831a0081f00077b3cf676514c45e34167126c/tools/server/README.md)
+  documents the child bearer key, chat templates and tokenization endpoints.
+- [Qwen3-1.7B model card](https://huggingface.co/Qwen/Qwen3-1.7B)
+  documents the thinking-mode switch. Parity uses greedy decoding as a controlled
+  comparison rather than a model-quality recommendation.

@@ -1,10 +1,10 @@
-# Hybrid AI Runtime
+# Hybrid Intelligence Runtime
 
 A private local Work runtime with verified deterministic tools, source-addressed documentation retrieval, a Rust inference gateway, and reproducible offline training experiments. Current delivery status is **PARTIAL RELEASE**. See FINAL_REPORT_MN.md and ACCEPTANCE_MATRIX.csv.
 
 ## Core quick start
 
-Requires Linux, Rust/Cargo, Python 3.12, and a C toolchain. Model weights are optional for verified deterministic tools.
+Requires Linux, stable Rust/Cargo, Python 3.12, and a C toolchain. Model weights are optional for verified deterministic tools.
 
 ```bash
 ./setup-core.sh
@@ -30,10 +30,10 @@ See training/V11.md for the original smoke method and this release's BENCHMARK_R
 
 ### Local request scheduling
 
-The gateway defaults to one active request and eight waiting requests. Set `--max-waiting 0` for immediate overload rejection. Requests may provide `X-Task-Id` and `X-Task-Priority` (0–2, default 1). Higher priorities run first, with FIFO ordering within the same priority. The request deadline includes queue wait. Use `GET /tasks/{id}` to inspect current state and `DELETE /tasks/{id}` to cancel. A successful cancellation returns 202; the waiting HTTP request receives 409. Completed IDs are not retained by this in-memory dispatcher. The gateway drops the upstream HTTP request on active cancellation; stop time inside llama.cpp is unverified.
+The gateway defaults to one active request and eight waiting requests. Set `--max-waiting 0` for immediate overload rejection. Requests may provide `X-Task-Id` and `X-Task-Priority` (0–2, default 1). Higher priorities run first, with FIFO ordering within the same priority. The request deadline includes queue wait. Use `GET /tasks/{id}` to inspect current state and `DELETE /tasks/{id}` to cancel. A successful cancellation returns 202; the waiting HTTP request receives 409. The gateway preserves task status and recent transitions in a local SQLite journal. After a restart it marks unfinished work as interrupted. See the [API contract](docs/API.md) for replay and backup.
 
 ## HIR completion package
 
-The complete operating directive is in [directives](directives/README.md). [Project guide](docs/README.md) maps the maintained paths. The `./hir` entry point retains the verified CLI and Rust supervisor. See [scripts](scripts/README.md) for local receipt administration and [benchmarks](benchmarks/README.md) for the fixed-seed acceptance workload.
+[Project guide](docs/README.md) maps the maintained paths. The `./hir` entry point retains the verified CLI and Rust supervisor. See [scripts](scripts/README.md) for local receipt administration and [benchmarks](benchmarks/README.md) for the fixed-seed acceptance workload.
 
-HIR Studio serves health, SSE queue and memory snapshots, and a bounded inference form on the loopback gateway. The event stream sends fresh snapshots after reconnect. It does not replay a durable log. Receipt administration is a local CLI separate from the HTTP gateway. The offline Banking77 classifier tool defaults to disabled and returns advisory candidates only when enabled with a pinned checksum. It cannot perform financial actions.
+HIR Studio serves health, SSE queue and memory snapshots, and a bounded inference form on the loopback gateway. The event stream sends fresh snapshots after reconnect. Live task transitions replay from the bounded durable journal when the browser reconnects with a cursor. Receipt administration is a local CLI separate from the HTTP gateway. The offline Banking77 classifier tool defaults to disabled and returns advisory candidates only when enabled with a pinned checksum. It cannot perform financial actions.
